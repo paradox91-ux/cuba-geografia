@@ -27,5 +27,7 @@ for feature in adm2["features"]:
 output = root / "app" / "src" / "main" / "assets" / "data"
 output.mkdir(parents=True, exist_ok=True)
 payload = {"provinces": adm1, "municipalities": adm2}
-(output / "cuba.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+(output / "cuba.json").write_text(serialized, encoding="utf-8")
+(output / "cuba.js").write_text("window.CUBA_DATA = " + serialized + ";", encoding="utf-8")
 print(f"Preparadas {len(adm1['features'])} unidades provinciales y {len(adm2['features'])} municipios.")
